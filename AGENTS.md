@@ -1,6 +1,6 @@
 # codex-agent-skill: ajanlar için notlar
 
-Bu depo, OpenAI Codex'i Claude Code içinde alt ajan, yardımcı ve danışman olarak kullanan `codex-agent` skill'ini ve onun belgelerini, testlerini taşır. Kullanıcıya yönelik anlatım [README.md](README.md)'de, kararlar [docs/kararlar.md](docs/kararlar.md)'de.
+Bu depo, OpenAI Codex'i Claude Code içinde alt ajan, yardımcı ve danışman olarak kullanan `codex-agent` skill'ini ve onun belgelerini, testlerini taşır. Kullanıcıya yönelik anlatım [README.md](README.md)'de (İngilizce) ve [README.tr.md](README.tr.md)'de (Türkçe), kararlar [docs/kararlar.md](docs/kararlar.md)'de.
 
 ## Yapı
 
@@ -15,7 +15,7 @@ Bu depo, OpenAI Codex'i Claude Code içinde alt ajan, yardımcı ve danışman o
 
 ## Kurallar
 
-- **Dil.** Belgeler, kullanıcıya dönük metinler ve kod tanımlayıcıları Türkçedir; mevcut adlandırmaya uy. Codex'in, git'in ve Node'un kendi adları (komutlar, bayraklar, alan adları) olduğu gibi kalır.
+- **Dil.** Belgeler, kullanıcıya dönük metinler ve kod tanımlayıcıları Türkçedir; mevcut adlandırmaya uy. Codex'in, git'in ve Node'un kendi adları (komutlar, bayraklar, alan adları) olduğu gibi kalır. İstisna: `README.md` İngilizcedir, Türkçesi `README.tr.md`'dir. İkisi aynı değişiklikte güncellenir ve aynı bölümleri taşır.
 - **Bağımlılık yok.** Script'ler yalnızca Node 18+ yerleşik modüllerini kullanır. `package.json`'a bağımlılık ekleme.
 - **Çıktı biçimi.** Script'ler JSON yazar. Kullanım hatası çıkış kodu 2 ile `{"hata": …}` döner. relay'in çıkış kodları SKILL.md'de; değiştirirsen her yerde güncelle.
 - **Test.** Davranış değiştiren her değişiklik `npm test` ile doğrulanır ve yeni davranış için test eklenir. Testler yalnızca sahte Codex kullanır; testten gerçek Codex'e ya da ağa gidilmez.
