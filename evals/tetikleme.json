@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Bu 40 dosyadaki eski log çağrılarını yenisine çevir: `Logger.log(` yerine `AppLog.info(` olacak, hepsi Sources/ altında. Ben bu arada giriş ekranına devam edeceğim",
+    "should_trigger": true
+  },
+  {
+    "query": "Bu crash'in olası nedenlerini kaynaklarıyla araştır: iOS 18'de WKWebView arka plandan dönünce EXC_BAD_ACCESS veriyor, sadece bazı cihazlarda oluyor",
+    "should_trigger": true
+  },
+  {
+    "query": "Yazdığın migration planına ikinci bir göz lazım (docs/migration-plani.md). Özellikle kilit süreleri ve geri dönüş adımları",
+    "should_trigger": true
+  },
+  {
+    "query": "codex'e danışalım: ilan listesinde Redis cache'i 5 dk TTL ile mi tutalım yoksa event-driven invalidation mı yapalım? ikisi arasında kaldım",
+    "should_trigger": true
+  },
+  {
+    "query": "Localizable.strings'i (tr, 1200 satır kadar) ingilizce ve almancaya çevirtmek istiyorum, %@ ve {0} yer tutucuları bozulmasın. codex yapsın sen kontrol et",
+    "should_trigger": true
+  },
+  {
+    "query": "codex kotam ne durumda? haftalık limit ne zaman sıfırlanıyor, şimdi büyük bir iş göndersem yeter mi",
+    "should_trigger": true
+  },
+  {
+    "query": "angarya işler için hangi codex modelini kullanayım, luna mı sol mu? son işlere bakıp bi öneri ver",
+    "should_trigger": true
+  },
+  {
+    "query": "Tests klasöründe 60 küsur dosyada `XCTAssertEqual(x, true)` yazılmış, hepsi `XCTAssertTrue(x)` olmalı. Sen ödeme ekranındaki bug'a odaklan, bu iş arkada paralel yürüsün",
+    "should_trigger": true
+  },
+  {
+    "query": "bu branch'teki büyük refactor'ı (PaymentService'i üçe böldüm, 23 dosya değişti) bir de codex incelesin, farklı bir model baksın",
+    "should_trigger": true
+  },
+  {
+    "query": "codex-agent'ta kota dolunca bana sormasın, direkt sen yap. bir de danış işlerinin süresini 25 dakikaya çıkar",
+    "should_trigger": true
+  },
+  {
+    "query": "Şu fonksiyondaki yazım hatasını düzelt: Cart.swift'te `calcualteTotal` → `calculateTotal`",
+    "should_trigger": false
+  },
+  {
+    "query": "Jira'daki PROJ-1234 işini özetle, kabul kriterlerini madde madde yaz",
+    "should_trigger": false
+  },
+  {
+    "query": "Üretim veritabanından son 7 günün ilan sayısını çıkar, günlere göre",
+    "should_trigger": false
+  },
+  {
+    "query": "OpenAI'ın Codex CLI'ını nasıl kurarım? npm ile mi brew ile mi, farkı ne",
+    "should_trigger": false
+  },
+  {
+    "query": "~/.codex/config.toml'da varsayılan modeli değiştirmek istiyorum, hangi anahtarı yazmam lazım",
+    "should_trigger": false
+  },
+  {
+    "query": "OpenAI API ile streaming chat yapan küçük bir Python script'i yaz, gpt modeline istek atsın, cevabı parça parça bassın",
+    "should_trigger": false
+  },
+  {
+    "query": "bu repoda üç alt ajan açıp Sources, Tests ve docs klasörlerini paralel tara, TODO'ları dosya:satır olarak listele",
+    "should_trigger": false
+  },
+  {
+    "query": "Müşteriye iade e-postası yaz, fiyat farkını da belirt, kibar ama net olsun",
+    "should_trigger": false
+  },
+  {
+    "query": "LoginTests neden kırılıyor bakar mısın? çıktı şu: XCTAssertEqual failed: (\"nil\") is not equal to (\"token\")",
+    "should_trigger": false
+  },
+  {
+    "query": "bu branch'teki değişiklikleri review et, PR'a yazılacak yorumları hazırla",
+    "should_trigger": false
+  }
+]

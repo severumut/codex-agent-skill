@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+
+# skill-creator değerlendirme çalışma klasörü
+*-workspace/
+
+# yerel review raporları
+pr-review-*.md
+security-review-*.md

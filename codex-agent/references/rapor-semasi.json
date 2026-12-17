@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["durum", "ozet", "yapilanlar", "dosyalar", "kanitlar", "kaynaklar", "bulgular", "belirsizlikler", "yapilamayanlar"],
+  "properties": {
+    "durum": {
+      "type": "string",
+      "enum": ["tamamlandi", "kismen", "yapilamadi"],
+      "description": "İşin tamamı yapıldıysa tamamlandi, bir kısmı yapıldıysa kismen, hiç yapılamadıysa yapilamadi."
+    },
+    "ozet": {
+      "type": "string",
+      "description": "En fazla beş cümlelik Türkçe özet: ne yapıldı, sonuç ne."
+    },
+    "yapilanlar": {
+      "type": "array",
+      "description": "Yapılan işler, her biri tek cümle.",
+      "items": { "type": "string" }
+    },
+    "dosyalar": {
+      "type": "array",
+      "description": "Değiştirilen, eklenen ya da silinen dosyalar. Dosya değiştirmediysen boş liste.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["yol", "islem", "aciklama"],
+        "properties": {
+          "yol": { "type": "string", "description": "Çalışma klasörüne göre yol." },
+          "islem": { "type": "string", "enum": ["eklendi", "degisti", "silindi"] },
+          "aciklama": { "type": "string", "description": "Bu dosyada ne değişti, tek cümle." }
+        }
+      }
+    },
+    "kanitlar": {
+      "type": "array",
+      "description": "İşin doğru olduğunu gösteren kanıtlar: çalıştırılan test ve komutlar, kaynaklar, dosya:satır referansları, sayımlar, hesaplar.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tur", "aciklama", "referans"],
+        "properties": {
+          "tur": { "type": "string", "enum": ["test", "komut", "kaynak", "dosya_satir", "sayim", "hesap"] },
+          "aciklama": { "type": "string", "description": "Ne gösterildi, sonucuyla birlikte: '12 testin 12'si geçti', '40 dosyada 0 eski çağrı kaldı'." },
+          "referans": { "type": "string", "description": "Kanıtın yeri: çalıştırılan komut, URL ya da dosya:satır." }
+        }
+      }
+    },
+    "kaynaklar": {
+      "type": "array",
+      "description": "Kullanılan dış kaynaklar. Web'e bakmadıysan boş liste.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["baslik", "url", "tarih", "kullanildigi_yer"],
+        "properties": {
+          "baslik": { "type": "string" },
+          "url": { "type": "string" },
+          "tarih": { "type": ["string", "null"], "description": "Kaynağın yayın ya da güncelleme tarihi; bilinmiyorsa null." },
+          "kullanildigi_yer": { "type": "string", "description": "Raporun hangi iddiası bu kaynağa dayanıyor." }
+        }
+      }
+    },
+    "bulgular": {
+      "type": "array",
+      "description": "İnceleme ve danışma işlerinde bulgular. Bulgu yoksa boş liste ve özette 'bulgu yok' de.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["onem", "baslik", "aciklama", "konum", "oneri"],
+        "properties": {
+          "onem": { "type": "string", "enum": ["kritik", "yuksek", "orta", "dusuk"] },
+          "baslik": { "type": "string" },
+          "aciklama": { "type": "string", "description": "Sorun ne ve neden önemli; mümkünse somut senaryo." },
+          "konum": { "type": ["string", "null"], "description": "dosya:satır ya da bölüm adı; yoksa null." },
+          "oneri": { "type": ["string", "null"], "description": "Önerilen düzeltme; yoksa null." }
+        }
+      }
+    },
+    "belirsizlikler": {
+      "type": "array",
+      "description": "Emin olmadığın noktalar ve varsayımların.",
+      "items": { "type": "string" }
+    },
+    "yapilamayanlar": {
+      "type": "array",
+      "description": "İstenip yapılamayanlar ve nedenleri (izin, araç, bilgi eksikliği).",
+      "items": { "type": "string" }
+    }
+  }
+}
