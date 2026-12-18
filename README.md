@@ -19,7 +19,7 @@ Komut ezberlemen gerekmez: "bunu Codex'e yaptır" ya da "Codex'e danışalım" d
 ## Nasıl akar
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[İstek ya da öneri] --> B[Onay kartı]
     B -->|Gönder| C[Codex çalışır]
     C --> D[Claude denetler]
