@@ -1,6 +1,7 @@
 {
   "name": "codex-agent-skill",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Claude Code skill: OpenAI Codex'i alt ajan, yardımcı ve ikinci görüş olarak kullanır.",
   "type": "module",

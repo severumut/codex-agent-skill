@@ -2,19 +2,19 @@
 
 **İşi Codex'e devret, Claude denetlesin.**
 
-codex-agent, OpenAI'ın Codex CLI'ını Claude Code içinde yardımcı olarak kullanan bir skill. Toplu değişiklik, araştırma ya da ikinci görüş gereken işlerde Claude işi tarif eder, Codex arka planda yapar, Claude sonucu kontrol edip sana getirir. Codex'e hiçbir şey, sen onay kartında **Gönder** demeden gitmez.
+codex-agent, OpenAI'ın Codex CLI'ını Claude Code içinde yardımcı olarak kullanan bir skill. Toplu değişiklik, araştırma ya da ikinci görüş gereken işlerde Claude işi tarif eder, Codex arka planda yapar, Claude sonucu kontrol edip sana getirir. Codex'e hiçbir iş, sen onay kartında **Gönder** demeden gitmez.
 
-> v0.1.0, deneme sürümü · Skill Türkçe konuşur · macOS ve Linux
+> v0.1.0, deneme sürümü · Skill Türkçe konuşur · macOS'ta denendi · MIT lisansı
 
 ## Özet
 
 | | Codex ne yapar | Örnek istek |
 |---|---|---|
-| **Yaptır** | Kod, test, doküman, veri dönüştürme, toplu angarya | "Sources'taki eski log çağrılarını yenisine çevir" |
+| **Yaptır** | Kod, test ve doküman yazar, veri dönüştürür, toplu angaryayı üstlenir | "Sources'taki eski log çağrılarını yenisine çevir" |
 | **Araştır** | Kamuya açık bir konuyu kaynak göstererek araştırır | "Swift'te büyük JSON'u hızlı ayrıştırmanın yolları" |
 | **Danış** | Plan, kod, metin ya da karar için bağımsız ikinci görüş verir | "Bu cache tasarımında sorun görüyor musun?" |
 
-Bu üç kalıbı ezberlemen gerekmez: "Codex'e yaptır" ya da "Codex'e danışalım" demen yeter. Claude uygun bir iş görürse Codex'i kendisi de önerir.
+Komut ezberlemen gerekmez: "bunu Codex'e yaptır" ya da "Codex'e danışalım" demen yeter. Claude uygun bir iş görürse Codex'i kendisi de önerir.
 
 ## Nasıl akar
 
@@ -28,10 +28,10 @@ flowchart LR
 ```
 
 1. **İstek ya da öneri.** Sen istersin ya da Claude uygun bir iş görüp önerir.
-2. **Hazırlık.** Claude görevi yazar; modeli, düzeyi ve Codex'in nereye yazabileceğini seçer. Metni sır ve kişisel veri için tarar.
-3. **Onay kartı.** Neyin, hangi modelle, nereye gideceğini ve kotayı görürsün. **Gönder** demeden hiçbir şey gitmez.
+2. **Hazırlık.** Claude görevi yazar; modeli, düşünme düzeyini (low, medium, high) ve Codex'in nereye yazabileceğini seçer. Metni sır ve kişisel veri için tarar.
+3. **Onay kartı.** Neyin, hangi modelle, nereye gideceğini ve kotayı görürsün. **Gönder** demeden iş başlamaz.
 4. **Çalışma.** Codex arka planda çalışır, sen Claude'la devam edersin.
-5. **Denetim.** Claude sonucu kontrol eder. Eksik varsa Codex'e en fazla iki kez düzelttirir.
+5. **Denetim.** Claude sonucu kontrol eder. Eksik varsa Codex'e en fazla iki kez düzelttirir: onayladığın kapsamda kalıyorsa bir cümleyle haber verir, dışına çıkacaksa yeni kart gösterir.
 6. **Sonuç kartı.** Neyin yapıldığını ve neyin doğrulandığını görürsün. Tutarsın, düzelttirirsin ya da geri alırsın.
 
 ## Faydaları
@@ -48,9 +48,9 @@ Claude, Codex'i skill olmadan da çalıştırabilir; kısa, tek seferlik bir sor
 
 | | Claude'a "Codex'le şunu yap" demek | codex-agent ile |
 |---|---|---|
-| **Codex'e giden metin** | Görmeden gidebilir | Kartta tamamını görürsün; sen Gönder demeden gitmez |
+| **Codex'e giden metin** | Görmeden gidebilir | Kartta tamamını görürsün; sen Gönder demeden iş başlamaz |
 | **Sır ve kişisel veri** | Kontrol edilmez | Gönderimden önce taranır; sır varsa iş gitmez |
-| **Codex ayarların** | Kişisel ayarların ve eklentilerin devrededir | Her iş temiz, yalıtılmış bir ortamda çalışır |
+| **Codex ayarların** | Kişisel ayarların ve eklentilerin devrededir | Kişisel ayarların devre dışı kalır, token'lar ortamdan ayıklanır |
 | **Kota** | Bitince öğrenirsin | Her işten önce ve sonra görürsün; %90'da iş gönderilmez |
 | **Dosyaların** | Codex'in değişiklikleri seninkilerle karışır | Yalnızca Codex'inkiler gösterilir; onayla geri alınır |
 | **Sonuç** | Codex'in dediğine güvenirsin | Claude doğrular ve neyi doğruladığını yazar |
@@ -66,7 +66,7 @@ Her seferinde `/codex-agent` yazman gerekmez. Claude şu durumlardan birini gör
 - büyük bir log ya da geniş bir kod tabanında arama
 - ana işten bağımsız, paralel yürüyebilecek bir yan iş
 
-Birkaç dakikalık küçük işlerde önermez. Aynı iş için bir kez sorar; "bu oturumda Codex önerme" dersen susar.
+Claude'un yaklaşık 10 dakikada bitireceği küçük işlerde ve kota %90'ı geçtiyse önermez. Aynı iş için bir kez sorar; "bu oturumda Codex önerme" dersen susar.
 
 ## Gördüğün kartlar: bir iş baştan sona
 
@@ -105,7 +105,7 @@ Kota: 5 saatlik %12 → %14
 [Değişiklikleri tut] [Codex'e düzelttir] [Geri al]
 ```
 
-**6. Karar senin.** README değişikliğini istemezsen Claude yalnızca o dosyayı geri alır; diğer 42 dosya kalır.
+**6. Karar senin.** README değişikliğini istemezsen Claude yalnızca o dosyayı geri alır: önce ne olacağını gösterir, onayınla uygular. Diğer 42 dosya kalır.
 
 ### Diğer kartlar
 
@@ -123,7 +123,7 @@ Sıfırlanma: bugün 17:40
 
 ## Kurulum
 
-Gerekenler: [Claude Code](https://docs.claude.com/en/docs/claude-code), Node.js 18 ya da üstü, git ve giriş yapılmış [Codex CLI](https://github.com/openai/codex) (0.167 ve üstü: `npm install -g @openai/codex`, ardından `codex login`).
+Gerekenler: [Claude Code](https://code.claude.com/docs/en/overview), Node.js 18 ya da üstü, git ve giriş yapılmış [Codex CLI](https://github.com/openai/codex) (0.167 ve üstü: `npm install -g @openai/codex`, ardından `codex login`).
 
 ```bash
 git clone https://github.com/severumut/codex-agent-skill.git
@@ -131,6 +131,8 @@ mkdir -p ~/.claude/skills
 cp -R codex-agent-skill/codex-agent ~/.claude/skills/
 node ~/.claude/skills/codex-agent/scripts/durum.mjs --kontrol   # kurulumu denetler, kota harcamaz
 ```
+
+Denetimin çıktısında `"tamam": true` görmelisin; görmezsen `sorunlar` satırı ne yapman gerektiğini yazar (ör. `codex login`). Claude Code açıksa yeniden başlat, sonra `/codex-agent durum` yazarak dene.
 
 Yalnızca bir projede kullanmak için klasörü o projenin `.claude/skills/` altına koy. Claude'un kendiliğinden önermesini istemezsen kurulu `SKILL.md`'nin başlığına `disable-model-invocation: true` satırını ekle; skill o zaman yalnızca `/codex-agent` ile çalışır.
 
@@ -208,15 +210,17 @@ Geliştirmek istersen: `npm test` testleri sahte bir Codex'le çalıştırır; g
 
 ## Durum ve sınırlar
 
-v0.1.0, deneme sürümü. 42 otomatik test (sahte Codex ile) ve Codex CLI 0.167.2 ile 14 gerçek iş yapıldı. Codex'in ya da skill'in adının geçtiği isteklerde skill her seferinde seçildi, gereksiz yere hiç seçilmedi. Codex anılmadan yapılan önerilerin isabeti günlük kullanımda gözleniyor.
+v0.1.0, deneme sürümü. 42 otomatik test (sahte Codex ile) ve Codex CLI 0.167.2 ile 14 gerçek iş yapıldı; hepsi macOS'ta ve Node 26 ile. Codex'in ya da skill'in adının geçtiği isteklerde skill her seferinde seçildi, gereksiz yere hiç seçilmedi. Codex anılmadan yapılan önerilerin isabeti günlük kullanımda gözleniyor.
 
+- Linux'ta denenmedi; script'ler yalnızca `git` ve `codex` komutlarını çağırdığı için çalışması beklenir. Windows desteklenmez.
 - Codex'in sandbox'ı okumayı sınırlamaz. Görev metni gizli dosyaları okumayı yasaklar ve olay kaydı taranır; klasörde gizli dosya varsa Claude göndermeden önce uyarır.
+- Tam erişimde Codex'in komutları git kimlik bilgilerine, SSH anahtarlarına ve oturum açılmış komut satırı araçlarına erişebilir. Push ve yayın görev metninde yasaktır ama teknik olarak engellenmez; yapıldıysa iş bitince listelenir.
+- Codex'in genel talimat dosyası (`~/.codex/AGENTS.md`) büyük olasılıkla yine okunur; bu doğrulanmadı.
 - Kişisel veri taraması e-posta ve Türkiye biçimlerine (telefon, TC kimlik, IBAN, plaka) göredir; her şeyi yakalamaz.
 - Kota dolduğunda Codex'in hangi hatayı verdiği henüz görülmedi; skill o durumu kotayı yeniden okuyarak ayırt eder.
-- Windows desteklenmez.
 
 ## Atıflar ve lisans
 
 `relay.mjs`, [amelnagdy/delegate-skills](https://github.com/amelnagdy/delegate-skills) deposundaki codex-delegate'ten uyarlanmıştır (MIT). [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) ve [trailofbits/skills](https://github.com/trailofbits/skills) yalnızca fikir kaynağıdır. Ayrıntı: [NOTICE.md](codex-agent/NOTICE.md).
 
-Bu deponun lisansı henüz seçilmedi. Hangi lisans seçilirse seçilsin `relay.mjs`'in MIT bildirimi korunur.
+codex-agent [MIT lisansıyla](LICENSE) dağıtılır. Aynı lisans dosyası kurulan `codex-agent/` klasöründe de durur.

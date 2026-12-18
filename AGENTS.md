@@ -9,6 +9,7 @@ Bu depo, OpenAI Codex'i Claude Code içinde alt ajan, yardımcı ve danışman o
   - `references/`: ayrıntılı talimatlar ve rapor şeması.
   - `scripts/`: Node script'leri. `relay.mjs`, `durum.mjs` ve `anlik.mjs` komut satırından çalışır; `ortak.mjs` ortak yardımcıları taşır.
   - `NOTICE.md`: atıflar ve lisanslar.
+  - `LICENSE`: MIT lisansı. Deponun kökündeki `LICENSE` ile aynı kalır.
 - `tests/`: sahte Codex (`sahte-codex.mjs`), test yardımcıları ve testler.
 - `evals/`: tetikleme örnekleri ve senaryo listesi. Çalıştırılmaları kullanıcının kararıdır.
 - `docs/`: kararlar, çalışma mantığı, örnekler, test planı.

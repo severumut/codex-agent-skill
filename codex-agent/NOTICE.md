@@ -1,6 +1,6 @@
 # Atıflar ve lisanslar
 
-codex-agent, aşağıdaki açık kaynak projelerden yararlanır.
+codex-agent MIT lisansıyla dağıtılır; lisans metni bu klasördeki [LICENSE](LICENSE) dosyasında. Aşağıdaki açık kaynak projelerden yararlanır.
 
 ## amelnagdy/delegate-skills — codex-delegate
 

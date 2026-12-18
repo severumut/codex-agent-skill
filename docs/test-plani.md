@@ -54,7 +54,7 @@ Her çağrı argümanları, çalışma klasörü, ortam değişkenlerinin adlar�
 
 Bu denemeler tasarımın dayandığı ama henüz doğrulanmamış varsayımları ölçer. Biraz kota harcar ve kısa deneme metinlerini OpenAI'a gönderir; bu yüzden başlamadan önce kullanıcının izni alınır. Kurum kodu kullanılmaz; Claude'un oluşturduğu küçük bir deneme deposu kullanılır.
 
-**16.12.2026 sonuçları.** Kullanıcının izniyle Codex CLI 0.167.2 üzerinde 10 gerçek iş çalıştırıldı. Deneme deposu üç fonksiyonlu küçük bir hesap modülüydü; testi yalnızca iki fonksiyonu kapsıyordu. İşlerin hepsi tamamlandı ve raporların hepsi şemaya uydu. Her iş 7–32 saniye sürdü. 5 saatlik kota %22'den %25'e çıktı, haftalık kota %5'te kaldı. Ardından giriş kabuğunu kapatan ayar bir işle daha doğrulandı (11. iş, aşağıda).
+**16.12.2026 sonuçları.** Kullanıcının izniyle Codex CLI 0.167.2 üzerinde önce 10 gerçek iş çalıştırıldı; giriş kabuğu düzeltmesinden sonra 11. iş eklendi. Deneme deposu üç fonksiyonlu küçük bir hesap modülüydü; testi yalnızca iki fonksiyonu kapsıyordu. İşlerin hepsi tamamlandı ve raporların hepsi şemaya uydu. Her iş 7–32 saniye sürdü. 5 saatlik kota %22'den %25'e çıktı, haftalık kota %5'te kaldı. Ardından giriş kabuğunu kapatan ayar bir işle daha doğrulandı (11. iş, aşağıda).
 
 - [x] `--ignore-user-config` ile giriş: 11 işin hepsinde sorunsuz. Bağlantıların ve eklentilerin kapalı olduğu ayrıca sınanmadı.
 - [x] `--json` olay biçimi: `thread.started`, `turn.started`, `item.started` ve `item.completed` (`agent_message`, `command_execution`, `web_search`), `turn.completed`. Kullanım alanları: `input_tokens`, `cached_input_tokens`, `cache_write_input_tokens`, `output_tokens`, `reasoning_output_tokens`. relay artık akıl yürütme token'larını da tutuyor (`kullanim.akil_yurutme`).
